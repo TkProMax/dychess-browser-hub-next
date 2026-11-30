@@ -1684,14 +1684,15 @@ const canGenerateFirstRound =
   rounds.length === 0 &&
   tournament.status === "registration_closed";
 
-const canGenerateNextRound =
-  latestRound?.status === "completed" &&
-  rounds.length < tournament.number_of_rounds &&
-  ["registration_closed", "in_progress"].includes(tournament.status);
-
 const pendingRound = rounds.find(
   round => round.status === "pending_approval"
 );
+
+const canGenerateNextRound =
+  !pendingRound &&
+  latestRound?.status === "completed" &&
+  rounds.length < tournament.number_of_rounds &&
+  ["registration_closed", "in_progress"].includes(tournament.status);
 
     panel.innerHTML = `
       <h3>${escapeHTML(data.tournament.name)} — Rounds & Results</h3>
