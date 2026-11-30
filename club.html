@@ -962,6 +962,71 @@ async function loadOrganizerTournamentControls(club) {
             </div>
           </section>
 
+          
+<section class="section">
+  <h2>Club Points Leaderboard</h2>
+  <p class="muted">
+    Rankings based on points awarded within this club.
+    These points are separate from global DYCHESS Points.
+  </p>
+  <div id="clubPointsLeaderboard">
+    <p class="empty">Loading club points...</p>
+  </div>
+</section>
+
+<section class="section" id="clubPointsManagement" hidden>
+  <h2>Club Points Management</h2>
+  <p class="muted">
+    Organizers and authorized team captains can award or deduct points.
+  </p>
+
+  <form id="clubPointsForm">
+    <label for="clubPointsUsername">Player Lichess username</label>
+    <input
+      id="clubPointsUsername"
+      type="text"
+      placeholder="Enter player's username"
+      required
+    >
+
+    <label for="clubPointsAction">Action</label>
+    <select id="clubPointsAction" required>
+      <option value="add">Add points</option>
+      <option value="deduct">Deduct points</option>
+    </select>
+
+    <label for="clubPointsAmount">Number of points</label>
+    <input
+      id="clubPointsAmount"
+      type="number"
+      min="1"
+      step="1"
+      required
+    >
+
+    <label for="clubPointsReason">Reason</label>
+    <input
+      id="clubPointsReason"
+      type="text"
+      maxlength="200"
+      placeholder="e.g. Tournament bonus"
+      required
+    >
+
+    <button id="clubPointsSubmit" type="submit">
+      Confirm Points Adjustment
+    </button>
+  </form>
+
+  <p id="clubPointsStatus" role="status" aria-live="polite"></p>
+
+  <h3>Points History</h3>
+  <div id="clubPointsHistory">
+    <p class="empty">Loading points history...</p>
+  </div>
+</section>
+
+
           <section class="section">
   <h2>Player Statistics</h2>
   <p class="muted">
