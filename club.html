@@ -250,6 +250,61 @@
       .hero, .section { padding: 18px; }
       h1 { font-size: 25px; }
     }
+
+  .members-modal[hidden] {
+  display: none;
+}
+
+.members-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.members-modal-content {
+  background: #10251a;
+  color: #fff;
+  width: 100%;
+  max-width: 450px;
+  max-height: 80vh;
+  overflow-y: auto;
+  border: 1px solid #d9b45b;
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.members-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.members-modal-header h3 {
+  margin: 0;
+}
+
+.members-modal-header button {
+  background: transparent;
+  color: #d9b45b;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+#members .item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
   </style>
 </head>
 
