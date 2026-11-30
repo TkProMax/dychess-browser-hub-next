@@ -1003,7 +1003,13 @@ async function loadOrganizerTournamentControls(club) {
         target.innerHTML = '<p class="empty">Member information is currently unavailable.</p>';
       }
     }
+function openMembersModal() {
+  document.getElementById("membersModal").hidden = false;
+}
 
+function closeMembersModal() {
+  document.getElementById("membersModal").hidden = true;
+}
     async function loadTeams(clubId) {
       const target = document.getElementById("teams");
 
