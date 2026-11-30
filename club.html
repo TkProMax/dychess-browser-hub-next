@@ -1654,6 +1654,171 @@ async function reviewClubTournamentApplicant(
   }
 }
 
+  
+async function manageClubTournamentRounds(tournamentId) {
+  const target = document.getElementById("tournaments");
+  const panelId = "rounds-" + tournamentId;
+
+  try {
+    const data = await callClubTournaments(
+      "list_tournament_rounds",
+      { tournamentId }
+    );
+
+    let panel = document.getElementById(panelId);
+
+    if (!panel) {
+      panel = document.createElement("div");
+      panel.id = panelId;
+      panel.className = "item";
+      target.appendChild(panel);
+    }
+
+    const rounds = data.rounds || [];
+
+    panel.innerHTML = `
+      <h3>${escapeHTML(data.tournament.name)} — Rounds & Results</h3>
+      <p class="muted">
+        ${rounds.length} of ${data.tournament.number_of_rounds} rounds generated
+      </p>
+
+      ${rounds.length
+        ? rounds.map(round => `
+            <div class="item">
+              <h3>Round ${round.round_number}</h3>
+              <p class="muted">
+                Status: ${escapeHTML(round.status)}
+              </p>
+
+              ${round.matches.length
+                ? round.matches.map(match => {
+                    const whiteName =
+                      match.white_player?.display_name ||
+                      match.white_player?.lichess_username ||
+                      "Player " + match.white_player_id;
+
+                    const blackName = match.black_player
+                      ? (
+                          match.black_player.display_name ||
+                          match.black_player.lichess_username ||
+                          "Player " + match.black_player_id
+                        )
+                      : null;
+
+                    const resultLabels = {
+                      white_win: "White wins",
+                      draw: "Draw",
+                      black_win: "Black wins",
+                      bye: "Bye"
+                    };
+
+                    return `
+                      <div class="item">
+                        <strong>Board ${match.board_number}</strong>
+
+                        <p>
+                          ${escapeHTML(whiteName)}
+                          <strong> vs </strong>
+                          ${blackName
+                            ? escapeHTML(blackName)
+                            : "BYE"}
+                        </p>
+
+                        ${match.result
+                          ? `<p class="muted">
+                              Result: ${escapeHTML(
+                                resultLabels[match.result] || match.result
+                              )}
+                            </p>`
+                          : match.black_player_id === null
+                            ? `<p class="muted">Bye — no result entry required.</p>`
+                            : round.status === "published"
+                              ? `
+                                <label for="result-${match.id}">
+                                  Record match result
+                                </label>
+
+                                <select id="result-${match.id}">
+                                  <option value="">Select result</option>
+                                  <option value="white_win">White wins</option>
+                                  <option value="draw">Draw</option>
+                                  <option value="black_win">Black wins</option>
+                                </select>
+
+                                <button
+                                  class="join-button"
+                                  onclick="recordClubTournamentMatchResult(
+                                    '${tournamentId}',
+                                    '${match.id}',
+                                    this
+                                  )">
+                                  Save Result
+                                </button>
+                              `
+                              : `<p class="muted">
+                                  Results can be recorded after the round is published.
+                                </p>`
+                        }
+                      </div>
+                    `;
+                  }).join("")
+                : '<p class="empty">No matches have been generated for this round.</p>'
+              }
+            </div>
+          `).join("")
+        : '<p class="empty">No rounds have been generated yet.</p>'
+      }
+    `;
+
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+
+  } catch (error) {
+    alert(error.message || "Could not load tournament rounds.");
+  }
+}
+
+
+async function recordClubTournamentMatchResult(
+  tournamentId,
+  matchId,
+  button
+) {
+  const select = document.getElementById("result-" + matchId);
+  const result = select?.value;
+
+  if (!["white_win", "draw", "black_win"].includes(result)) {
+    alert("Please select a valid match result.");
+    return;
+  }
+
+  if (!confirm("Save this match result? This cannot be recorded twice.")) {
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Saving...";
+
+  try {
+    const data = await callClubTournaments(
+      "record_match_result",
+      {
+        tournamentId,
+        matchId,
+        result
+      }
+    );
+
+    alert(data.message || "Match result saved successfully.");
+
+    await manageClubTournamentRounds(tournamentId);
+
+  } catch (error) {
+    alert(error.message || "Could not save the match result.");
+    button.disabled = false;
+    button.textContent = "Save Result";
+  }
+}
+
     loadClub();
   </script>
 </body>
