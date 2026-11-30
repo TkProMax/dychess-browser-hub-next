@@ -2025,19 +2025,21 @@ async function manageClubTournamentRounds(tournamentId) {
       target.appendChild(panel);
     }
 
-    const rounds = data.rounds || [];
-    const tournament = data.tournament;
+  const rounds = data.rounds || [];
+const tournament = data.tournament;
+
 const latestRound = rounds.length
   ? rounds[rounds.length - 1]
   : null;
-const canGenerateFirstRound =
-  rounds.length === 0 &&
-  !pendingRound &&
-  tournament.status === "registration_closed";
 
 const pendingRound = rounds.find(
   round => round.status === "pending_approval"
 );
+
+const canGenerateFirstRound =
+  rounds.length === 0 &&
+  !pendingRound &&
+  tournament.status === "registration_closed";
 
 const canGenerateNextRound =
   !pendingRound &&
