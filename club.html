@@ -1401,6 +1401,7 @@ async function loadClubPointsLeaderboard(clubId) {
 }
 
 
+
 async function loadClubPointsManagement(club) {
   const section = document.getElementById("clubPointsManagement");
   const form = document.getElementById("clubPointsForm");
@@ -1412,7 +1413,6 @@ async function loadClubPointsManagement(club) {
       clubId: club.id
     });
 
-    // Only users authorized by the server can reach this point.
     section.hidden = false;
 
     const history = result.history || [];
@@ -1450,61 +1450,64 @@ async function loadClubPointsManagement(club) {
       `;
     }
 
-   if (!form.dataset.pointsHandlerAttached) {
-  form.dataset.pointsHandlerAttached = "true";
+    if (!form.dataset.pointsHandlerAttached) {
+      form.dataset.pointsHandlerAttached = "true";
 
-  form.addEventListener("submit", async event => {
-      event.preventDefault();
+      form.addEventListener("submit", async event => {
+        event.preventDefault();
 
-      const button = document.getElementById("clubPointsSubmit");
-      button.disabled = true;
-      button.textContent = "Processing...";
-      status.textContent = "";
+        const button = document.getElementById("clubPointsSubmit");
+        button.disabled = true;
+        button.textContent = "Processing...";
+        status.textContent = "";
 
-      try {
-        const username =
-          document.getElementById("clubPointsUsername").value.trim();
-        const pointsAction =
-          document.getElementById("clubPointsAction").value;
-        const amount =
-          Number(document.getElementById("clubPointsAmount").value);
-        const reason =
-          document.getElementById("clubPointsReason").value.trim();
+        try {
+          const username =
+            document.getElementById("clubPointsUsername").value.trim();
+          const pointsAction =
+            document.getElementById("clubPointsAction").value;
+          const amount =
+            Number(document.getElementById("clubPointsAmount").value);
+          const reason =
+            document.getElementById("clubPointsReason").value.trim();
 
-        const adjustment = await callClubPoints("adjust_points", {
-          clubId: club.id,
-          username,
-          pointsAction,
-          amount,
-          reason
-        });
+          const adjustment = await callClubPoints("adjust_points", {
+            clubId: club.id,
+            username,
+            pointsAction,
+            amount,
+            reason
+          });
 
-        status.textContent =
-          adjustment.message || "Club points updated successfully.";
+          status.textContent =
+            adjustment.message || "Club points updated successfully.";
 
-        form.reset();
+          form.reset();
 
-        await Promise.all([
-          loadClubPointsLeaderboard(club.id),
-          loadClubPointsManagement(club)
-        });
+          await Promise.all([
+            loadClubPointsLeaderboard(club.id),
+            loadClubPointsManagement(club)
+          ]);
 
-
-      } catch (error) {
-        status.textContent = error.message || "Could not update club points.";
-      } finally {
-        button.disabled = false;
-        button.textContent = "Confirm Points Adjustment";
-      }
-    });
-       
-
+        } catch (error) {
+          status.textContent =
+            error.message || "Could not update club points.";
+        } finally {
+          button.disabled = false;
+          button.textContent = "Confirm Points Adjustment";
+        }
+      });
+    }
 
   } catch (error) {
     section.hidden = true;
-    console.log("Club points management is not available to this player:", error.message);
+    console.log(
+      "Club points management is not available to this player:",
+      error.message
+    );
   }
 }
+
 
 async function loadPlayerStatistics(clubId) {
   const target = document.getElementById("playerStatistics");
