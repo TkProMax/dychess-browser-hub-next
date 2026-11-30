@@ -1827,6 +1827,58 @@ ${pendingRound
 }
 
 
+async function generateClubTournamentRound(tournamentId, firstRound, button) {
+  const action = firstRound
+    ? "generate_first_round"
+    : "generate_next_round";
+
+  const confirmation = firstRound
+    ? "Generate Round 1 pairings?"
+    : "Generate the next round's Swiss pairings?";
+
+  if (!confirm(confirmation)) return;
+
+  button.disabled = true;
+  button.textContent = "Generating...";
+
+  try {
+    const result = await callClubTournaments(action, {
+      tournamentId
+    });
+
+    alert(result.message || "Round generated successfully.");
+
+    await manageClubTournamentRounds(tournamentId);
+  } catch (error) {
+    alert(error.message || "Could not generate the round.");
+    button.disabled = false;
+    button.textContent = firstRound
+      ? "Generate Round 1"
+      : "Generate Next Round";
+  }
+}
+
+async function approveClubTournamentRound(roundId, tournamentId, button) {
+  if (!confirm("Approve and publish this round?")) return;
+
+  button.disabled = true;
+  button.textContent = "Publishing...";
+
+  try {
+    const result = await callClubTournaments("approve_round", {
+      roundId
+    });
+
+    alert(result.message || "Round published successfully.");
+
+    await manageClubTournamentRounds(tournamentId);
+  } catch (error) {
+    alert(error.message || "Could not publish the round.");
+    button.disabled = false;
+    button.textContent = "Approve & Publish Round";
+  }
+}
+
 async function recordClubTournamentMatchResult(
   tournamentId,
   matchId,
