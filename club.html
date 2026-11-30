@@ -1419,6 +1419,14 @@ async function loadTournaments(clubId) {
                    </button>`
                 : ""}
 
+                ${canManage &&
+                ["registration_closed", "in_progress", "completed"].includes(tournament.status)
+                ? `<button class="join-button"
+                    onclick="manageClubTournamentRounds('${escapeHTML(tournament.id)}')">
+                    Manage Rounds & Results
+                   </button>`
+                : ""}
+                
               ${canRegister
                 ? `<button class="join-button"
                     onclick="registerForClubTournament('${escapeHTML(tournament.id)}')">
