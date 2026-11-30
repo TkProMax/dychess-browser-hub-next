@@ -1679,9 +1679,9 @@ async function manageClubTournamentRounds(tournamentId) {
 const latestRound = rounds.length
   ? rounds[rounds.length - 1]
   : null;
-
 const canGenerateFirstRound =
   rounds.length === 0 &&
+  !pendingRound &&
   tournament.status === "registration_closed";
 
 const pendingRound = rounds.find(
