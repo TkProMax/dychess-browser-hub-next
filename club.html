@@ -1675,12 +1675,61 @@ async function manageClubTournamentRounds(tournamentId) {
     }
 
     const rounds = data.rounds || [];
+    const tournament = data.tournament;
+const latestRound = rounds.length
+  ? rounds[rounds.length - 1]
+  : null;
+
+const canGenerateFirstRound =
+  rounds.length === 0 &&
+  tournament.status === "registration_closed";
+
+const canGenerateNextRound =
+  latestRound?.status === "completed" &&
+  rounds.length < tournament.number_of_rounds &&
+  ["registration_closed", "in_progress"].includes(tournament.status);
+
+const pendingRound = rounds.find(
+  round => round.status === "pending_approval"
+);
 
     panel.innerHTML = `
       <h3>${escapeHTML(data.tournament.name)} — Rounds & Results</h3>
       <p class="muted">
         ${rounds.length} of ${data.tournament.number_of_rounds} rounds generated
       </p>
+      ${canGenerateFirstRound
+  ? `
+    <button
+      class="join-button"
+      onclick="generateClubTournamentRound('${tournamentId}', true, this)">
+      Generate Round 1
+    </button>
+  `
+  : ""
+}
+
+${canGenerateNextRound
+  ? `
+    <button
+      class="join-button"
+      onclick="generateClubTournamentRound('${tournamentId}', false, this)">
+      Generate Next Round
+    </button>
+  `
+  : ""
+}
+
+${pendingRound
+  ? `
+    <button
+      class="join-button"
+      onclick="approveClubTournamentRound('${pendingRound.id}', '${tournamentId}', this)">
+      Approve & Publish Round ${pendingRound.round_number}
+    </button>
+  `
+  : ""
+}
 
       ${rounds.length
         ? rounds.map(round => `
