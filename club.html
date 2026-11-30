@@ -1049,6 +1049,7 @@ async function loadOrganizerTournamentControls(club) {
 </section>
         `;
         await loadOrganizerTournamentControls(club);
+        await loadClubPointsManagement(club);
       await Promise.all([
   loadMembers(club.id),
   loadTeams(club.id),
