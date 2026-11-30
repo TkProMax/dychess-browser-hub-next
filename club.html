@@ -1488,7 +1488,7 @@ async function loadClubPointsManagement(club) {
           loadClubPointsLeaderboard(club.id),
           loadClubPointsManagement(club)
         });
-}
+
 
       } catch (error) {
         status.textContent = error.message || "Could not update club points.";
