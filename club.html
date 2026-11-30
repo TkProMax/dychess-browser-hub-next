@@ -1345,6 +1345,59 @@ function closeMembersModal() {
     }
 
     
+async function loadClubPointsLeaderboard(clubId) {
+  const target = document.getElementById("clubPointsLeaderboard");
+
+  try {
+    const result = await callClubPoints("leaderboard", {
+      clubId
+    });
+
+    const players = result.leaderboard || [];
+
+    if (!players.length) {
+      target.innerHTML =
+        '<p class="empty">No club points have been awarded yet.</p>';
+      return;
+    }
+
+    target.innerHTML = `
+      <div class="leaderboard-wrap">
+        <table class="leaderboard">
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th style="text-align:left;">Player</th>
+              <th>Club Points</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${players.map((player, index) => `
+              <tr>
+                <td class="rank">${index + 1}</td>
+                <td class="team-name">
+                  ${escapeHTML(player.player_username)}
+                </td>
+                <td class="points">
+                  ${Number(player.total_points) || 0}
+                </td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">
+        Rankings are ordered by total club points.
+      </p>
+    `;
+  } catch (error) {
+    console.error("Could not load club points leaderboard:", error);
+
+    target.innerHTML =
+      '<p class="empty">Club points leaderboard is currently unavailable.</p>';
+  }
+}
+
 async function loadPlayerStatistics(clubId) {
   const target = document.getElementById("playerStatistics");
 
