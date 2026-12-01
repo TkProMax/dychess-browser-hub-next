@@ -1406,7 +1406,7 @@ async function loadClubPointsManagement(club) {
   const section = document.getElementById("clubPointsManagement");
   const form = document.getElementById("clubPointsForm");
   const status = document.getElementById("clubPointsStatus");
-  const historyTarget = document.getElementById("clubPointsHistory");
+ 
 
   try {
     const result = await callClubPoints("history", {
@@ -1415,41 +1415,7 @@ async function loadClubPointsManagement(club) {
 
     section.hidden = false;
 
-    const history = result.history || [];
-
-    if (!history.length) {
-      historyTarget.innerHTML =
-        '<p class="empty">No points adjustments have been recorded yet.</p>';
-    } else {
-      historyTarget.innerHTML = `
-        <div class="leaderboard-wrap">
-          <table class="leaderboard">
-            <thead>
-              <tr>
-                <th style="text-align:left;">Player</th>
-                <th>Change</th>
-                <th style="text-align:left;">Reason</th>
-                <th>Date</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${history.map(item => `
-                <tr>
-                  <td>${escapeHTML(item.player_username)}</td>
-                  <td class="points">
-                    ${Number(item.points_change) > 0 ? "+" : ""}
-                    ${Number(item.points_change)}
-                  </td>
-                  <td>${escapeHTML(item.reason)}</td>
-                  <td>${new Date(item.created_at).toLocaleDateString()}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
-      `;
-    }
-
+  
     if (!form.dataset.pointsHandlerAttached) {
       form.dataset.pointsHandlerAttached = "true";
 
