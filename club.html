@@ -1017,6 +1017,84 @@ async function loadOrganizerTournamentControls(club) {
   </div>
 </section>
 
+
+<section class="section" id="clubUpcomingTournaments">
+  <h2>Upcoming Tournaments</h2>
+
+  <p class="muted">
+    Find and join tournaments published by this club and its teams.
+  </p>
+
+  <div id="clubLichessTournamentList">
+    <p class="empty">Loading upcoming tournaments...</p>
+  </div>
+
+  <div id="clubTournamentManagement" hidden>
+    <h3>Publish a Tournament</h3>
+
+    <form id="clubLichessTournamentForm">
+      <input type="hidden" id="clubLichessTournamentId">
+
+      <label for="clubTournamentTitle">Tournament Name</label>
+      <input
+        type="text"
+        id="clubTournamentTitle"
+        maxlength="120"
+        required
+        placeholder="Enter tournament name"
+      >
+
+      <label for="clubTournamentUrl">Lichess Tournament Link</label>
+      <input
+        type="url"
+        id="clubTournamentUrl"
+        required
+        placeholder="https://lichess.org/tournament/..."
+      >
+
+      <label for="clubTournamentDate">Tournament Date and Time</label>
+      <input
+        type="datetime-local"
+        id="clubTournamentDate"
+        required
+      >
+
+      <label for="clubTournamentTimeControl">Time Control</label>
+      <input
+        type="text"
+        id="clubTournamentTimeControl"
+        maxlength="50"
+        placeholder="Example: 5+0 Blitz"
+      >
+
+      <label for="clubTournamentTeam">Tournament Category</label>
+      <select id="clubTournamentTeam">
+        <option value="">Whole Club Tournament</option>
+      </select>
+
+      <label for="clubTournamentDescription">Description</label>
+      <textarea
+        id="clubTournamentDescription"
+        maxlength="1000"
+        rows="3"
+        placeholder="Tournament information"
+      ></textarea>
+
+      <div class="button-row">
+        <button type="submit" id="clubTournamentSaveButton">
+          Publish Tournament
+        </button>
+
+        <button type="button" id="clubTournamentCancelEdit" hidden>
+          Cancel Edit
+        </button>
+      </div>
+
+      <p id="clubTournamentFormStatus" class="muted"></p>
+    </form>
+  </div>
+</section>
+
 <section class="section" id="clubPointsManagement" hidden>
   <h2>Club Points Management</h2>
   <p class="muted">
