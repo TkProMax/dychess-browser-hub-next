@@ -625,54 +625,63 @@ function editClubLichessTournament(tournamentId) {
   }).catch(error => alert(error.message));
 }
 
-    document.getElementById("clubLichessTournamentForm")
-  ?.addEventListener("submit", async function(event) {
-    event.preventDefault();
+  document.addEventListener("submit", async function(event) {
+  if (event.target.id !== "clubLichessTournamentForm") return;
 
-    const status = document.getElementById("clubTournamentFormStatus");
-    const tournamentId =
-      document.getElementById("clubLichessTournamentId").value;
+  event.preventDefault();
 
-    const payload = {
-      clubId: currentClub.id,
-      title: document.getElementById("clubTournamentTitle").value.trim(),
-      lichessUrl: document.getElementById("clubTournamentUrl").value.trim(),
-      startsAt: new Date(
-        document.getElementById("clubTournamentDate").value
-      ).toISOString(),
-      timeControl: document.getElementById("clubTournamentTimeControl").value.trim(),
-      description: document.getElementById("clubTournamentDescription").value.trim(),
-      teamId: document.getElementById("clubTournamentTeam").value || null
-    };
+  const form = event.target;
+  const status = document.getElementById("clubTournamentFormStatus");
+  const tournamentId =
+    document.getElementById("clubLichessTournamentId").value;
 
-    try {
-      status.textContent = "Saving tournament...";
+  const dateValue =
+    document.getElementById("clubTournamentDate").value;
 
-      if (tournamentId) {
-        await callClubLichessTournaments("update", {
-          ...payload,
-          tournamentId
-        });
-      } else {
-        await callClubLichessTournaments("create", {
-          ...payload,
-          status: "published"
-        });
-      }
+  if (!dateValue) {
+    status.textContent = "Please select a tournament date and time.";
+    return;
+  }
 
-      this.reset();
-      document.getElementById("clubLichessTournamentId").value = "";
-      document.getElementById("clubTournamentSaveButton").textContent =
-        "Publish Tournament";
-      document.getElementById("clubTournamentCancelEdit").hidden = true;
+  const payload = {
+    clubId: currentClub.id,
+    title: document.getElementById("clubTournamentTitle").value.trim(),
+    lichessUrl: document.getElementById("clubTournamentUrl").value.trim(),
+    startsAt: new Date(dateValue).toISOString(),
+    timeControl: document.getElementById("clubTournamentTimeControl").value.trim(),
+    description: document.getElementById("clubTournamentDescription").value.trim(),
+    teamId: document.getElementById("clubTournamentTeam").value || null
+  };
 
-      status.textContent = "Tournament saved successfully.";
+  try {
+    status.textContent = "Saving tournament...";
 
-      await loadClubLichessTournaments(currentClub.id);
-    } catch (error) {
-      status.textContent = error.message;
+    if (tournamentId) {
+      await callClubLichessTournaments("update", {
+        ...payload,
+        tournamentId
+      });
+    } else {
+      await callClubLichessTournaments("create", {
+        ...payload,
+        status: "published"
+      });
     }
-  });
+
+    form.reset();
+
+    document.getElementById("clubLichessTournamentId").value = "";
+    document.getElementById("clubTournamentSaveButton").textContent =
+      "Publish Tournament";
+    document.getElementById("clubTournamentCancelEdit").hidden = true;
+
+    status.textContent = "Tournament saved successfully.";
+
+    await loadClubLichessTournaments(currentClub.id);
+  } catch (error) {
+    status.textContent = error.message;
+  }
+});
 async function callClubOrganizerStatus() {
   const session = localStorage.getItem("dychess_player_session");
 
