@@ -1241,13 +1241,14 @@ async function loadOrganizerTournamentControls(club) {
         `;
         await loadOrganizerTournamentControls(club);
         await loadClubPointsManagement(club);
-      await Promise.all([
+    await Promise.all([
   loadMembers(club.id),
   loadTeams(club.id),
   loadTeamLeaderboard(club.id),
   loadClubPointsLeaderboard(club.id),
   loadPlayerStatistics(club.id),
-  loadTournaments(club.id)
+  loadTournaments(club.id),
+  loadClubLichessTournaments(club.id)
 ]);
 
       } catch (error) {
