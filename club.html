@@ -642,17 +642,14 @@ function editClubLichessTournament(tournamentId) {
     status.textContent = "Please select a tournament date and time.";
     return;
   }
-
-  const payload = {
-    clubId: currentClub.id,
-    title: document.getElementById("clubTournamentTitle").value.trim(),
-    lichessUrl: document.getElementById("clubTournamentUrl").value.trim(),
-    startsAt: new Date(dateValue).toISOString(),
-    timeControl: document.getElementById("clubTournamentTimeControl").value.trim(),
-    description: document.getElementById("clubTournamentDescription").value.trim(),
-    teamId: document.getElementById("clubTournamentTeam").value || null
-  };
-
+const payload = {
+  clubId: currentClub.id,
+  title: document.getElementById("clubTournamentTitle").value.trim(),
+  lichessUrl: document.getElementById("clubTournamentUrl").value.trim(),
+  startsAt: new Date(dateValue).toISOString(),
+  timeControl: document.getElementById("clubTournamentTimeControl").value.trim(),
+  description: document.getElementById("clubTournamentDescription").value.trim()
+};
   try {
     status.textContent = "Saving tournament...";
 
