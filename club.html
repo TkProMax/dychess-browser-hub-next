@@ -566,6 +566,64 @@ async function loadClubLichessTournaments(clubId) {
     `;
   }
 }
+
+    async function changeClubLichessTournamentStatus(tournamentId, status) {
+  try {
+    await callClubLichessTournaments("set_status", {
+      clubId: currentClub.id,
+      tournamentId,
+      status
+    });
+
+    await loadClubLichessTournaments(currentClub.id);
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
+function editClubLichessTournament(tournamentId) {
+  callClubLichessTournaments("list", {
+    clubId: currentClub.id
+  }).then(result => {
+    const tournament = (result.tournaments || []).find(
+      item => item.id === tournamentId
+    );
+
+    if (!tournament) {
+      alert("Tournament not found.");
+      return;
+    }
+
+    document.getElementById("clubLichessTournamentId").value =
+      tournament.id;
+
+    document.getElementById("clubTournamentTitle").value =
+      tournament.title || "";
+
+    document.getElementById("clubTournamentUrl").value =
+      tournament.lichess_url || "";
+
+    document.getElementById("clubTournamentDate").value =
+      tournament.starts_at
+        ? new Date(tournament.starts_at).toISOString().slice(0, 16)
+        : "";
+
+    document.getElementById("clubTournamentTimeControl").value =
+      tournament.time_control || "";
+
+    document.getElementById("clubTournamentDescription").value =
+      tournament.description || "";
+
+    document.getElementById("clubTournamentSaveButton").textContent =
+      "Save Changes";
+
+    document.getElementById("clubTournamentCancelEdit").hidden = false;
+
+    document.getElementById("clubTournamentManagement").scrollIntoView({
+      behavior: "smooth"
+    });
+  }).catch(error => alert(error.message));
+}
     
 async function callClubOrganizerStatus() {
   const session = localStorage.getItem("dychess_player_session");
