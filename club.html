@@ -305,6 +305,164 @@
   padding: 13px 0;
   border-bottom: 1px solid rgba(255,255,255,0.12);
 }
+  
+/* DYCHESS CLUB TOURNAMENTS */
+
+#clubUpcomingTournaments {
+  background: linear-gradient(145deg, #07140e, #10251a);
+  border: 1px solid rgba(217, 180, 91, 0.35);
+  border-radius: 18px;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+#clubUpcomingTournaments h2 {
+  color: #d9b45b;
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+#clubUpcomingTournaments > p {
+  color: #b9c8bd;
+  line-height: 1.6;
+}
+
+#clubLichessTournamentList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.tournament-card {
+  background: linear-gradient(155deg, #142c1e, #09170f);
+  border: 1px solid rgba(217, 180, 91, 0.3);
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.tournament-card:hover {
+  transform: translateY(-4px);
+  border-color: #d9b45b;
+}
+
+.tournament-card h3 {
+  color: #e6c66f;
+  font-size: 1.2rem;
+  margin: 0 0 14px;
+}
+
+.tournament-card p {
+  color: #d0dbd2;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  margin: 8px 0;
+}
+
+.tournament-card .tournament-status {
+  display: inline-block;
+  color: #b9df8a;
+  background: rgba(127, 174, 61, 0.14);
+  border: 1px solid rgba(127, 174, 61, 0.4);
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 8px 0 16px;
+}
+
+.tournament-join-btn {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: center;
+  text-decoration: none;
+  background: linear-gradient(135deg, #d9b45b, #b98b32);
+  color: #07140e !important;
+  font-weight: 800;
+  padding: 13px 18px;
+  border-radius: 10px;
+  margin-top: 14px;
+  transition: all 0.2s ease;
+}
+
+.tournament-join-btn:hover {
+  background: #edcf7b;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 16px rgba(217, 180, 91, 0.2);
+}
+
+.tournament-card .button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+#clubTournamentManagement {
+  background: #0b1c12;
+  border: 1px solid rgba(217, 180, 91, 0.25);
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 24px;
+}
+
+#clubTournamentManagement h3 {
+  color: #d9b45b;
+  margin-top: 0;
+}
+
+#clubTournamentManagement input,
+#clubTournamentManagement textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #07140e;
+  color: #fff;
+  border: 1px solid #36533f;
+  border-radius: 8px;
+  padding: 11px;
+  margin: 7px 0 15px;
+}
+
+#clubTournamentManagement input:focus,
+#clubTournamentManagement textarea:focus {
+  outline: none;
+  border-color: #d9b45b;
+}
+
+#clubTournamentManagement label {
+  color: #d9b45b;
+  font-weight: 600;
+}
+
+#clubTournamentSaveButton {
+  background: #7fae3d;
+  color: #07140e;
+  font-weight: 800;
+  border: none;
+  border-radius: 9px;
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  #clubUpcomingTournaments {
+    padding: 16px;
+  }
+
+  #clubLichessTournamentList {
+    grid-template-columns: 1fr;
+  }
+
+  .tournament-card {
+    padding: 18px;
+  }
+}
+
   </style>
 </head>
 
