@@ -682,6 +682,25 @@ function editClubLichessTournament(tournamentId) {
     status.textContent = error.message;
   }
 });
+
+  function cancelClubLichessTournamentEdit() {
+  document.getElementById("clubLichessTournamentForm").reset();
+
+  document.getElementById("clubLichessTournamentId").value = "";
+
+  document.getElementById("clubTournamentSaveButton").textContent =
+    "Publish Tournament";
+
+  document.getElementById("clubTournamentCancelEdit").hidden = true;
+
+  document.getElementById("clubTournamentFormStatus").textContent = "";
+}
+
+    document.addEventListener("click", function(event) {
+  if (event.target.id === "clubTournamentCancelEdit") {
+    cancelClubLichessTournamentEdit();
+  }
+});
 async function callClubOrganizerStatus() {
   const session = localStorage.getItem("dychess_player_session");
 
