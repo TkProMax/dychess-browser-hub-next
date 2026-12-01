@@ -491,7 +491,81 @@ async function callClubLichessTournaments(action, extra = {}) {
 
   return data;
 }
+async function loadClubLichessTournaments(clubId) {
+  const target = document.getElementById("clubLichessTournamentList");
+  const management = document.getElementById("clubTournamentManagement");
 
+  if (!target || !management) return;
+
+  try {
+    const result = await callClubLichessTournaments("list", {
+      clubId
+    });
+
+    const tournaments = result.tournaments || [];
+    const isOrganizer = result.isOrganizer === true;
+    const captainTeamIds = result.captainTeamIds || [];
+
+    management.hidden = !(isOrganizer || captainTeamIds.length > 0);
+
+    if (!tournaments.length) {
+      target.innerHTML = `
+        <p class="empty">No Lichess tournaments have been published yet.</p>
+      `;
+      return;
+    }
+
+    target.innerHTML = tournaments.map(tournament => {
+      const canManage =
+        isOrganizer ||
+        (tournament.team_id &&
+          captainTeamIds.includes(tournament.team_id));
+
+      const date = new Date(tournament.starts_at);
+
+      return `
+        <article class="tournament-card">
+          <h3>${escapeHTML(tournament.title)}</h3>
+          <p>${escapeHTML(date.toLocaleString())}</p>
+          <p>${escapeHTML(tournament.time_control || "Time control not specified")}</p>
+          <p>${escapeHTML(tournament.description || "")}</p>
+          <p>Status: ${escapeHTML(tournament.status)}</p>
+
+          <a
+            class="btn"
+            href="${escapeHTML(tournament.lichess_url)}"
+            target="_blank"
+            rel="noopener noreferrer">
+            Join Tournament
+          </a>
+
+          ${canManage ? `
+            <div class="button-row">
+              <button type="button"
+                onclick="editClubLichessTournament('${tournament.id}')">
+                Edit
+              </button>
+              <button type="button"
+                onclick="changeClubLichessTournamentStatus('${tournament.id}', 'published')">
+                Publish
+              </button>
+              <button type="button"
+                onclick="changeClubLichessTournamentStatus('${tournament.id}', 'unpublished')">
+                Unpublish
+              </button>
+            </div>
+          ` : ""}
+        </article>
+      `;
+    }).join("");
+
+  } catch (error) {
+    console.error("Club Lichess tournaments:", error);
+    target.innerHTML = `
+      <p class="error">${escapeHTML(error.message)}</p>
+    `;
+  }
+}
     
 async function callClubOrganizerStatus() {
   const session = localStorage.getItem("dychess_player_session");
