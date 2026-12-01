@@ -687,10 +687,12 @@ async function loadClubLichessTournaments(clubId) {
           <p>${escapeHTML(date.toLocaleString())}</p>
           <p>${escapeHTML(tournament.time_control || "Time control not specified")}</p>
           <p>${escapeHTML(tournament.description || "")}</p>
-          <p>Status: ${escapeHTML(tournament.status)}</p>
+          <p class="tournament-status">
+  ${escapeHTML(tournament.status)}
+</p>
 
           <a
-            class="btn"
+            class="tournament-join-btn"
             href="${escapeHTML(tournament.lichess_url)}"
             target="_blank"
             rel="noopener noreferrer">
