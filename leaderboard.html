@@ -209,73 +209,87 @@
     © 2026 DYCHESS. Built for the community.
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script>
-    const dychessDB = window.supabase.createClient(
-      'https://rpfowuqlhboslhmvjelc.supabase.co',
-      'sb_publishable_K5Fzinv7_Ac0gpaQc2C6Lg_3KstrDKY'
-    );
+  
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const dychessDB = window.supabase.createClient(
+    'https://rpfowuqlhboslhmvjelc.supabase.co',
+    'sb_publishable_K5Fzinv7_Ac0gpaQc2C6Lg_3KstrDKY'
+  );
 
-    async function loadLeaderboard() {
-      const body = document.getElementById('leaderboardBody');
+  async function loadLeaderboard() {
+    const body = document.getElementById('leaderboardBody');
 
-      try {
-        const { data, error } = await dychessDB
-          .from('players')
-          .select('display_name, lichess_username, dychess_points')
-          .gt('dychess_points', 0)
-          .order('dychess_points', { ascending: false, nullsFirst: false })
-          .order('display_name', { ascending: true });
+    try {
+      const { data, error } = await dychessDB
+        .from('players')
+        .select('display_name, lichess_username, dychess_points')
+        .gt('dychess_points', 0)
+        .order('dychess_points', { ascending: false, nullsFirst: false })
+        .order('display_name', { ascending: true });
 
-        if (error) throw error;
+      if (error) throw error;
 
-        if (!data || data.length === 0) {
-          body.innerHTML =
-            '<tr><td colspan="3" class="status">No leaderboard players found yet.</td></tr>';
-          return;
+      if (!data || data.length === 0) {
+        body.innerHTML =
+          '<tr><td colspan="3" class="status">No leaderboard players found yet.</td></tr>';
+        return;
+      }
+
+      body.replaceChildren();
+
+      let currentRank = 0;
+      let previousPoints = null;
+
+      data.forEach((player, index) => {
+        const row = document.createElement('tr');
+
+        // Players with equal points share the same rank.
+        if (player.dychess_points !== previousPoints) {
+          currentRank = index + 1;
+          previousPoints = player.dychess_points;
         }
 
-        body.replaceChildren();
-
-        data.forEach((player, index) => {
-          const row = document.createElement('tr');
-
-          const rankCell = document.createElement('td');
-          rankCell.className = 'rank';
-          rankCell.textContent = index + 1;
+        const rankCell = document.createElement('td');
+        rankCell.className = 'rank';
+        rankCell.textContent = currentRank;
 
         const playerCell = document.createElement('td');
 
-const playerName = document.createElement('a');
-playerName.textContent =
-  player.display_name ||
-  player.lichess_username ||
-  'Unknown Player';
+        const playerName = document.createElement('a');
+        playerName.textContent =
+          player.display_name ||
+          player.lichess_username ||
+          'Unknown Player';
 
-playerName.href =
-  'player-profile.html?username=' +
-  encodeURIComponent(player.lichess_username || player.display_name || '');
+        playerName.href =
+          'player-profile.html?username=' +
+          encodeURIComponent(
+            player.lichess_username || player.display_name || ''
+          );
 
-playerName.style.color = '#d9b45b';
-playerName.style.textDecoration = 'none';
+        playerName.style.color = '#d9b45b';
+        playerName.style.textDecoration = 'none';
 
-playerCell.appendChild(playerName);
+        playerCell.appendChild(playerName);
 
-          const pointsCell = document.createElement('td');
-          pointsCell.className = 'points';
-          pointsCell.textContent = player.dychess_points ?? 0;
+        const pointsCell = document.createElement('td');
+        pointsCell.className = 'points';
+        pointsCell.textContent = player.dychess_points ?? 0;
 
-          row.append(rankCell, playerCell, pointsCell);
-          body.appendChild(row);
-        });
-      } catch (error) {
-        console.error('Could not load DYCHESS leaderboard:', error);
-        body.innerHTML =
-          '<tr><td colspan="3" class="status">Leaderboard could not load. Please try again later.</td></tr>';
-      }
+        row.append(rankCell, playerCell, pointsCell);
+        body.appendChild(row);
+      });
+
+    } catch (error) {
+      console.error('Could not load DYCHESS leaderboard:', error);
+      body.innerHTML =
+        '<tr><td colspan="3" class="status">Leaderboard could not load. Please try again later.</td></tr>';
     }
+  }
 
-    loadLeaderboard();
-  </script>
+  loadLeaderboard();
+</script>
+
 </body>
 </html>
