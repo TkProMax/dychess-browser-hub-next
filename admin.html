@@ -360,14 +360,15 @@ await loadExistingTournaments();
     button.disabled = false;
   }
 });
-  async function loadExistingTournaments() {
+
+async function loadExistingTournaments() {
   const container = document.getElementById('existingTournaments');
   container.textContent = 'Loading tournaments...';
 
   try {
     const { data: tournaments, error } = await db
       .from('tournaments')
-   .select('id, name, lichess_url, tournament_date, tournament_time, time_control')
+      .select('id, name, lichess_url, tournament_date, tournament_time, time_control')
       .order('id', { ascending: false });
 
     if (error) throw error;
@@ -407,8 +408,9 @@ await loadExistingTournaments();
 
       editButton.addEventListener('click', () => {
         editingTournamentId = tournament.id;
-document.getElementById('saveTournamentButton').textContent = 'Save Changes';
-        
+
+        document.getElementById('saveTournamentButton').textContent = 'Save Changes';
+
         document.getElementById('tournamentName').value = tournament.name || '';
         document.getElementById('lichessUrl').value = tournament.lichess_url || '';
         document.getElementById('tournamentDate').value = tournament.tournament_date || '';
@@ -417,12 +419,71 @@ document.getElementById('saveTournamentButton').textContent = 'Save Changes';
 
         document.getElementById('tournamentStatus').textContent =
           `Tournament selected for editing. ID: ${tournament.id}.`;
+
         document.getElementById('tournamentName').focus();
       });
 
-      item.append(title, details, link, editButton);
+      const deleteButton = document.createElement('button');
+      deleteButton.type = 'button';
+      deleteButton.textContent = 'Delete';
+      deleteButton.style.marginLeft = '10px';
+      deleteButton.style.background = '#b83232';
+      deleteButton.style.color = '#ffffff';
+
+      deleteButton.addEventListener('click', async () => {
+        const confirmed = confirm(
+          `Are you sure you want to delete "${tournament.name}" from DYCHESS?`
+        );
+
+        if (!confirmed) return;
+
+        deleteButton.disabled = true;
+        deleteButton.textContent = 'Deleting...';
+
+        try {
+          const { data: sessionData } = await db.auth.getSession();
+
+          if (!sessionData.session) {
+            throw new Error('Your admin session has expired. Please sign in again.');
+          }
+
+          const { data, error } = await db
+            .from('tournaments')
+            .delete()
+            .eq('id', tournament.id)
+            .select('id');
+
+          if (error) throw error;
+
+          if (!data || data.length === 0) {
+            throw new Error(
+              'Tournament was not deleted. Check your Supabase permissions.'
+            );
+          }
+
+          if (editingTournamentId === tournament.id) {
+            editingTournamentId = null;
+            document.getElementById('tournamentForm').reset();
+            document.getElementById('saveTournamentButton').textContent =
+              'Publish Tournament';
+          }
+
+          document.getElementById('tournamentStatus').textContent =
+            'Tournament deleted successfully from DYCHESS.';
+
+          await loadExistingTournaments();
+
+        } catch (error) {
+          alert(error.message || 'Could not delete tournament.');
+          deleteButton.disabled = false;
+          deleteButton.textContent = 'Delete';
+        }
+      });
+
+      item.append(title, details, link, editButton, deleteButton);
       container.appendChild(item);
     });
+
   } catch (error) {
     container.textContent =
       error.message || 'Could not load existing tournaments.';
