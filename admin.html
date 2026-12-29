@@ -277,7 +277,7 @@ document.getElementById('pointsForm').addEventListener('submit', async (event) =
 
   } catch (error) {
    console.error('Season 1 points adjustment failed:', error);
-    status.textContent = error.message || 'Could not adjust leaderboard points.';
+ status.textContent = error.message || 'Could not adjust Season 1 points.';
   } finally {
     button.disabled = false;
   }
