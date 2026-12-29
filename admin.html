@@ -268,10 +268,10 @@ document.getElementById('pointsForm').addEventListener('submit', async (event) =
 
     const actionText = action === 'add' ? 'added to' : 'deducted from';
 
-    status.textContent =
-      `${amount} points ${actionText} ${data.username}. ` +
-      `Previous balance: ${data.old_points}. ` +
-      `New balance: ${data.new_points}.`;
+   status.textContent =
+  `Season 1: ${amount} points ${actionText} ${data.username}. ` +
+  `Previous balance: ${data.old_points}. ` +
+  `New balance: ${data.new_points}.`;
 
     document.getElementById('pointsForm').reset();
 
